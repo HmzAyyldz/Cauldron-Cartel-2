@@ -11,3 +11,147 @@ button { cursor: pointer; text-align: left; background: #23453f; color: #fff7e4;
 /* SEN YAZ 5 — Fare düğmenin üstündeyken kullanılacak arka plan rengini seç.
    Oyunda açık renkli düğme yazısının hâlâ okunabildiğini kontrol et. */
 button:hover { background: #335950; } button:focus-visible { outline: 3px solid #994620; outline-offset: 2px; }
+
+:root {
+  --bg-card: #181d28;
+  --accent-gold: #dfba79;
+  --accent-red: #e08276;
+  --accent-blue: #8abbe3;
+  --text-main: #f6ebdc;
+  --text-muted: #c7c0b8;
+  --border-subtle: #514d49;
+}
+
+.map-card{
+   width:min(1120px,100%);
+   background:var(--bg-card);
+   border:1px solid var(--accent-gold);
+   border-radius: 12px;
+   padding:20px;
+   box-shadow: 0 25px 70px rgba(0,0,0,0.9);
+
+}
+
+
+.map-header{
+   display:flex;
+   justify-content: space-between;
+   align-items:center;
+   gap:12px;
+   margin-bottom:14px;
+   flex-wrap: wrap;
+}
+
+
+.map-header h3{
+   margin:4px 0 0 ;
+   color:var(--text-main)
+}
+
+.map-top-stats{
+   display:flex;
+   align-items:center;
+   gap:14px;
+   font-family:monospace;
+   font-size:14px;
+}
+
+#map-dirty-cash{
+   color:var(--accent-red);
+}
+
+#map-clean-cash{
+   color:var(--accent-blue);
+}
+
+.map-grid{
+   display:grid;
+   grid-template-columns:1.65fr 1fr;
+   gap:16px;
+}
+
+
+.maps-canvas-wrap{
+   position:relative;
+   border:1px solid var(--border-subtle);
+   border-radius:8px;
+   overflow:hidden;
+   background:#090b0f;
+}
+
+#adana-map-canvas{
+   width:100%;
+   height:auto;
+   display:block;
+   cursor:crosshair;
+}
+
+.map-event-banner{
+   position:absolute;
+   left:14px;
+   right:14px;
+   bottom:14px;
+   padding:14px;
+   background: rgba(15, 17, 23, 0.96);
+   border:1px solid var(--accent-red);
+   border-radius:8px;
+}
+
+.map-sidebar{
+   display:flex;
+   flex-direction:column;
+   gap:10px;
+   max-height: 420px;
+   overflow-y:auto;
+   padding-right:4px;
+}
+
+.district-info{
+   padding:12px;
+   background:#101218;
+   border:1px solid var(--border-subtle);
+   border-radius: 8px;
+}
+
+.district-info h4{
+   margin: 0 0 6px;
+   font-size: 14px;
+   color:var(--accent-gold);
+   line-height:1.5;
+}
+
+.map-actions,
+.upgrade-list{
+   display:flex;
+   flex-direction:column;
+   gap:8px;
+}
+
+.upgrade-item{
+   display:flex;
+   justify-content: space-between;
+   align-items:center;
+   gap:8px;
+   padding: 10px 12px;
+   background:#11141c;
+   border:1px solid var(--border-subtle);
+   border-radius:8px;
+   font-size:13px;
+}
+
+.upgrade-item span {
+   color:var(--text-muted);
+   font-size:12px;
+}
+
+.map-divider{
+   border:0;
+   border-top:1px solid var(--border-subtle);
+   margin:6px 0;
+}
+
+@media(max-width:860px){
+   .map-grid{
+      grid-template-columns: 1fr;
+   }
+}

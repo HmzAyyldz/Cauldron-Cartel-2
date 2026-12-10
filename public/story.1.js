@@ -1,5 +1,4 @@
 "use strict";
-
 // Her anahtar bir sahne. Seçeneğin ikinci değeri gidilecek sahnenin anahtarı.
 const story = {
   start: {
@@ -32,7 +31,10 @@ const story = {
       "Masada iki bellek var. Üzerlerinde aynı el yazısı: “12.20” ve “12.00”. Gösterim görevlisi kısasını çıkarıp avucuna bırakıyor. “Festival on iki dakika kabul ediyor. Kurgu ekibinden Ece bunu getirdi.”",
       "Kapıda Ece beliriyor. “Tencerenin düştüğü yeri ben kestim,” diyor. “Kahkahanın nerede kaldığını şimdi duydum.”"
     ],
-    choices: [["Ece’ye, Can’a ne söylemek istediğini sor", "itiraf"]]
+    choices: [
+      ["Ece’ye, Can’a ne söylemek istediğini sor", "itiraf"],
+      ["Ece ile uzun kaydı izle", "ilkKopya"]
+    ]
   },
   bilet: {
     place: "20.00 · Fuaye",
@@ -50,16 +52,13 @@ const story = {
       "Kapıyı onun için aralıyorsun. Ece içeri tek başına giriyor. Sunucu ekibinizin adını ikinci kez okurken ikinizin de sahnede olmaması ilk defa doğru geliyor."
     ]
   },
-  ilkKopya:{
-    place:"19.59 - Gösterim Odası",
-    title:"Tencerenin Sapı",
-    lines:[
+  ilkKopya: {
+    place: "19.59 - Gösterim Odası",
+    title: "Tencerenin Sapı",
+    lines: [
       "Ece uzun kaydı açıyor. Ejderha tencereye düşüyor. Görüntüyü durdurunca sapın ucunda Can'ın parmaklarını görüyorsun.",
 
-      "Can kapıdan başını uzatıyor.Onu ben devridim zaten. Üç kere denedik. sandalyeyi çekip yanınıza oturuyor. Bu sefer başından izleyelim."
-
+      "Can kapıdan başını uzatıyor. “Onu ben devirdim zaten. Üç kere denedik.” Sandalyeyi çekip yanınıza oturuyor. “Bu sefer başından izleyelim.”"
     ]
-
   },
-  
 };
