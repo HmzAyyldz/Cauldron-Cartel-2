@@ -49,5 +49,17 @@ const story = {
       "Ece elindeki ödül konuşmasını ters çeviriyor. Arkasına iki kelime yazıyor: “Ben kestim.” Sonra kâğıdı cebine koyuyor. “Herkese anlatmadan önce Can’a söylemem gerek.”",
       "Kapıyı onun için aralıyorsun. Ece içeri tek başına giriyor. Sunucu ekibinizin adını ikinci kez okurken ikinizin de sahnede olmaması ilk defa doğru geliyor."
     ]
-  }
+  },
+  ilkKopya:{
+    place:"19.59 - Gösterim Odası",
+    title:"Tencerenin Sapı",
+    lines:[
+      "Ece uzun kaydı açıyor. Ejderha tencereye düşüyor. Görüntüyü durdurunca sapın ucunda Can'ın parmaklarını görüyorsun.",
+
+      "Can kapıdan başını uzatıyor.Onu ben devridim zaten. Üç kere denedik. sandalyeyi çekip yanınıza oturuyor. Bu sefer başından izleyelim."
+
+    ]
+
+  },
+  
 };

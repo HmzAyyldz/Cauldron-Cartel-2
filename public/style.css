@@ -8,4 +8,6 @@ article { background: #f4ebd6; padding: clamp(1.25rem,5vw,3rem); border-top: .45
 small { color: #744529; } h1 { font-size: clamp(2.35rem,7vw,4rem); line-height: 1.04; margin: .45em 0; letter-spacing: -.045em; }
 p { margin: .8em 0; } nav { border-top: 1px solid #c8b99a; margin-top: 1.6rem; padding-top: 1rem; display: grid; gap: .65rem; }
 button { cursor: pointer; text-align: left; background: #23453f; color: #fff7e4; border: 0; padding: .85rem 1rem; font: 600 1rem/1.4 system-ui,sans-serif; }
+/* SEN YAZ 5 — Fare düğmenin üstündeyken kullanılacak arka plan rengini seç.
+   Oyunda açık renkli düğme yazısının hâlâ okunabildiğini kontrol et. */
 button:hover { background: #335950; } button:focus-visible { outline: 3px solid #994620; outline-offset: 2px; }
