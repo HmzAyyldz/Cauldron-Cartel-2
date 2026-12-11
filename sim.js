@@ -1,57 +1,19 @@
-(() => {
-const canvas = document.getElementById("space-canvas");
-const ctx = canvas.getContext("2d");
-
-const G = 1.2;
-const keys = {};
-let zoom = 0.85;
-let particles = [];
-
-  // Arka plan yıldızları
-const stars = Array.from({ length: 220 }, () => ({
-    x: (Math.random() - 0.5) * 4000,
-    y: (Math.random() - 0.5) * 4000,
-    size: 0.6 + Math.random() * 1.6,
-    alpha: 0.25 + Math.random() * 0.75
-}));
-
-  // Gök cisimleri ve uzay gemisi
-const planet = {
+jygtggfggfudgggut
     name: "TERRA-01",
     x: 0,
     y: 0,
     radius: 140,
     mass: 95000,
     color: "#224870",
-    atmoColor: "rgba(56, 217, 245, 0.14)"
-};
-
-const moon = {
-    name: "SELENE",
-    orbitRadius: 720,
-    angle: -0.4,
-    omega: Math.sqrt((G * planet.mass) / Math.pow(720, 3)),
-    x: 0,
-    y: 0,
-    radius: 46,
-    mass: 9500,
-    color: "#8e96a4"
-};
-
-const station = {
-    name: "İSTASYON-ALPHA",
-    orbitRadius: 360,
-    angle: 1.1,
+    atmoColor: "rgba(56, 217, 245, 0.14)"wthhthwtrhtwrthwrethwrthwhwthwthe
     omega: Math.sqrt((G * planet.mass) / Math.pow(360, 3)),
     x: 0,
-    y: 0,
-    dockRadius: 24
+    y: 0,ef3qgafgafdggregaeerrgbgddttttddrgfdtfdtdtdsxtesyutsy4asyu4s65sytdsı65e5e57e6765e567e6e67r7reı76r76rı76r76r76tgrg239rtg43r6g466ttf9ft9ff6f66t65
 };
 
 const ship = {
     x: 0,
-    y: -230,
-    vx: 0,
+    y: -230,3ty134tqergqetretbagqfqwawqert11t1tt4t4t14t14t134t14tt1t1414tt14r24r  24rererfqw25hwq45ue5y345y645hy5hhhyh
     vy: 0,
     angle: 0,
     angVel: 0,
@@ -408,60 +370,32 @@ function render() {
 
     document.getElementById("hud-alt").textContent = `${alt.toFixed(1)} km`;
     document.getElementById("hud-vel").textContent = `${speed.toFixed(1)} m/s`;
-    document.getElementById("hud-vvel").textContent = `${verticalVel.toFixed(1)} m/s`;
-    document.getElementById("hud-fuel").textContent = `%${Math.ceil(ship.fuel)}`;
-    document.getElementById("hud-fuel-bar").style.width = `${ship.fuel}%`;
-  }
-
-  function updateSasUI() {
-    const el = document.getElementById("hud-sas");
-    el.textContent = ship.sas ? "AKTİF" : "KAPALI";
-    el.className = ship.sas ? "on" : "off";
-  }
-
-  // Olay Dinleyicileri
-  window.addEventListener("resize", () => {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-  });
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-
-  window.addEventListener("keydown", (e) => {
-    if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space"].includes(e.code)) {
-      e.preventDefault();
-    }
-    keys[e.code] = true;
-    if (e.code === "KeyT") {
-      ship.sas = !ship.sas;
-      updateSasUI();
-    }
-    if (e.code === "KeyR") {
-      resetSimulation();
-    }
-  });
-
-  window.addEventListener("keyup", (e) => {
-    keys[e.code] = false;
-  });
-
-  window.addEventListener("wheel", (e) => {
-    zoom *= e.deltaY > 0 ? 0.9 : 1.1;
-    zoom = Math.max(0.28, Math.min(2.4, zoom));
-  });
-
-  document.getElementById("btn-restart").onclick = resetSimulation;
-
-  // Ana Döngü
-  let lastTime = performance.now();
-  function loop(now) {
-    const dt = Math.min(0.05, (now - lastTime) / 1000);
-    lastTime = now;
-    updatePhysics(dt);
-    render();
-    requestAnimationFrame(loop);
-  }
-
-  resetSimulation();
-  requestAnimationFrame(loop);
-})();
+    document.getElementById("hud-vvel").textContent = `$
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+s77tt5r6er6durtdfyrtıgyujuyfyhgtgtrfgyhjuıklopşfffddtydytddddutdufuffuyfuyffftuyfufgııuıgıgıygıytgıhthtghsghuttuuurtutuıtutut   b b b b b b bbbb b b b b b b b b bb bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbjpıbjjjjjjjjjjjjjjjjjjjjjjjjjjhhhhhhhhhhjbbhhbhkbhhhhoıugjkhjhhrhsejhhheyty

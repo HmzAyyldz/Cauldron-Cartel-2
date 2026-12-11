@@ -1,28 +1,164 @@
 <!doctype html>
 <html lang="tr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Cauldron Cartel — Kayıp Yirmi Saniye</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cauldron Cartel</title>
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
   <script defer src="story.1.js"></script>
   <script defer src="main.js"></script>
 </head>
 <body>
-  <main>
-    <header>
-      <b>Cauldron Cartel</b>
-      <!-- SEN YAZ 3 — Aşağıda kendi okul festivali adını kullan. -->
-      <span>Cuma Akşamı Film Festivali</span>
+  <!-- 3D WEBGL SAHNE KANVASI + ATMOSFER KATMANLARI -->
+  <canvas id="world-canvas" aria-hidden="true"></canvas>
+  <div class="cinematic-vignette" aria-hidden="true"></div>
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- 1. ANA MENÜ (NAUGHTY DOG SİNEMATİK KOMPOZİSYON) -->
+  <section id="menu-screen" class="screen active">
+    <div class="menu-layout">
+      <div class="menu-kicker">ALBUQUERQUE, NEW MEXICO · 2008</div>
+      <h1 class="main-title">CAULDRON CARTEL</h1>
+      <p class="main-subtitle">
+        Altı aylık ömür, ödenmemiş bir ev ipoteği ve elindeki kırılmaz sıfırıncı gün açığı: Ya yeraltı dünyasına dijital silah satacaksın ya da tek satır zararlı kod yazmadan hayatta kalmaya çalışacaksın.
+      </p>
+      <div class="menu-actions">
+        <button id="btn-start" class="nd-btn primary" type="button">Hikayeye Başla</button>
+        <button id="btn-continue" class="nd-btn" type="button" hidden>Kaldığın Yerden Devam Et</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ANA OYUN SAHNESİ -->
+  <main id="game-screen" class="screen">
+    <!-- ÜST MİNİMAL BİLGİ ŞERİDİ -->
+    <header class="minimal-hud">
+      <div class="location-stamp">
+        <span id="chapter-label" class="chapter-text">Bölüm 1</span>
+        <span class="sep">/</span>
+        <strong id="place" class="place-text">St. Jude Hastanesi</strong>
+        <span class="sep">·</span>
+        <span id="condition-text" class="condition-text">Durum: Yorgun</span>
+      </div>
+
+      <div class="diegetic-tools">
+        <span id="hud-cash" class="cash-tag" title="Eldeki Nakit">$450</span>
+        <button id="btn-journal" class="tool-tab" type="button">
+          Arthur'un Defteri <span id="journal-dot" class="dot" hidden></span>
+        </button>
+        <button id="btn-phone" class="tool-tab" type="button">
+          Kapaklı Telefon <span id="sms-badge" class="sms-count" hidden>1</span>
+        </button>
+        <button id="btn-audio" class="tool-tab" type="button">Ses: Açık</button>
+        <button id="btn-menu" class="tool-tab" type="button">Menü</button>
+      </div>
     </header>
-    <article>
-      <div class="filmstrip" aria-hidden="true"></div>
-      <small id="place"></small>
-      <h1 id="title" tabindex="-1">Kayıp Yirmi Saniye</h1>
-      <div id="prose"></div>
-      <nav id="choices" aria-label="Bir sonraki adımı seç"></nav>
-    </article>
-    <noscript>Oynamak için JavaScript’i aç.</noscript>
+
+    <!-- KÖŞE NOTU -->
+    <div id="whisper-toast" class="corner-note" aria-live="polite"></div>
+
+    <!-- 3D SAHNE ÜZERİNDEKİ ETKİLEŞİMLİ NESNELER -->
+    <div id="hotspots-layer" class="hotspots-layer"></div>
+
+    <!-- KARAKTER PORTRELERİ -->
+    <section class="stage-characters" aria-hidden="true">
+      <div id="portrait-left" class="char-figure"></div>
+      <div id="portrait-right" class="char-figure"></div>
+    </section>
+
+    <!-- ÇERÇEVESİZ SİNEMATİK ALT YAZI VE KARAR ALANI -->
+    <section class="subtitle-stage">
+      <div id="timer-track" class="tension-line" hidden>
+        <div id="timer-fill" class="tension-fill"></div>
+      </div>
+
+      <div class="scene-meta">
+        <span id="speaker-name" class="speaker-label">Arthur</span>
+        <span id="speaker-role" class="role-label"></span>
+        <span class="meta-dot">•</span>
+        <h2 id="title" class="scene-heading" tabindex="-1">Altı Ay</h2>
+      </div>
+
+      <div id="prose" class="subtitle-text"></div>
+
+      <div id="next-wrap" class="next-row">
+        <button id="btn-next" class="continue-cue" type="button">Devam et <span>→</span></button>
+      </div>
+
+      <nav id="choices" class="choice-stack" aria-label="Kararını seç" hidden></nav>
+    </section>
   </main>
+
+  <!-- 3. RDR2 TARZI ARTHUR'UN EL YAZISI & MİMARİ ESKİZ DEFTERİ -->
+  <div id="journal-modal" class="overlay-modal" hidden>
+    <div class="spiral-notebook">
+      <div class="notebook-top">
+        <span>ARTHUR VANCE · SİSTEM NOTLARI & KRİPTOGRAFİ ESKİZLERİ</span>
+        <button id="btn-close-journal" class="close-x" type="button">×</button>
+      </div>
+      <div class="notebook-pages">
+        <div class="page-left">
+          <div class="page-date" id="journal-date">14 Ekim 2008</div>
+          <div id="journal-sketch" class="journal-sketch"></div>
+          <p class="sketch-caption" id="journal-caption">Teşhis sonrası ilk notlar.</p>
+        </div>
+        <div class="page-right">
+          <h4>Güncel Düşünceler</h4>
+          <div id="journal-entries" class="journal-entries"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. DAMGALI KANIT / DOSYA İNCELEME PENCERESİ -->
+  <div id="inspect-modal" class="overlay-modal" hidden>
+    <div class="manila-folder">
+      <div class="folder-tab">GİZLİ KAYIT // İNCELEME</div>
+      <div class="folder-stamp">DOĞRULANMIŞ BELGE</div>
+      <h3 id="inspect-title">Başlık</h3>
+      <p id="inspect-body">Açıklama</p>
+      <button id="btn-close-inspect" class="nd-btn" type="button">Dosyayı Kapat</button>
+    </div>
+  </div>
+
+  <!-- 5. ESKİ KAPAKLI TELEFON (2008) -->
+  <div id="phone-modal" class="overlay-modal" hidden>
+    <div class="flip-phone">
+      <div class="phone-speaker-grill"></div>
+      <div class="phone-lcd">
+        <div class="lcd-status">
+          <span>NO-CONTRACT // SİNYAL: ||||</span>
+          <button id="btn-close-phone" class="lcd-close" type="button">KAPAT</button>
+        </div>
+        <div id="sms-thread" class="sms-list"></div>
+        <div id="sms-replies" class="sms-options"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. SİMÜLASYON & OPERASYON GÖREV PENCERESİ -->
+  <div id="sim-modal" class="overlay-modal" hidden>
+    <div class="sim-console">
+      <div class="sim-header">
+        <div>
+          <span id="sim-tag" class="folder-tab">SİMÜLASYON // OPERASYON</span>
+          <h3 id="sim-title">Görev Başlığı</h3>
+        </div>
+        <span id="sim-status" class="sim-status">Hazırlanıyor...</span>
+      </div>
+
+      <p id="sim-desc" class="sim-desc"></p>
+      <canvas id="sim-canvas" width="600" height="240"></canvas>
+
+      <div id="sim-controls" class="sim-controls"></div>
+
+      <div class="sim-footer">
+        <button id="btn-sim-done" class="nd-btn primary" type="button" hidden>Görevi Tamamla ve Devam Et</button>
+      </div>
+    </div>
+  </div>
+
+  <noscript>Oynamak için JavaScript’i aç.</noscript>
 </body>
 </html>
