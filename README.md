@@ -1,29 +1,34 @@
 Cauldron Cartel
 
-Demo of a 3D interactive story and cybersecurity sim game made with Three.js and vanilla JS. All dialogue and UI inside the game are in Turkish.
+Demo of a 3D story and cybersecurity sim game made with Three.js and vanilla JS
+All text and UI in the game are in Turkish
 
-Premise:
+Story
 
-You play as Arthur Vance, a high school computer science teacher who gets diagnosed with terminal cancer while drowning in debt. Sitting on an air-gapped ThinkPad in his garage is a zero-day kernel exploit he found called "Cauldron". 
+You play as Arthur Vance a high school computer science teacher who finds out he has cancer while dealing with a lot of debt He finds a zero day exploit called Cauldron on an old offline laptop in his garage
 
-You can play through two completely different routes:
-- Black Hat route: Team up with an ex-student (Jesse), convert an old RV into a Faraday-shielded server rig in the desert, sell exploits on the darknet, and try to stay ahead of your brother-in-law who works at FBI Cyber Crimes.
-- White Hat route: Refuse to sell the exploit, turn it into a zero-knowledge security patch instead, deal with patent sabotage from your old company, and survive through bug bounties.
+You can play two different routes
 
-Design & Gameplay
+Black Hat
+You work with your ex student Jesse set up servers inside an old RV in the desert and sell exploits on the darknet while trying not to get caught by your brother in law from FBI Cyber Crimes
 
-I didn't want this to feel like a plain wall of text or an RPG cluttered with percentage bars. There are no visible "suspicion %" or "loyalty %" meters on screen—the game tracks things like OPSEC leaks, ego, and trust in the background and reflects them through dialogue, journal entries, and which ending you get.
+White Hat
+You refuse to sell the exploit and turn it into a security patch instead You deal with your old company trying to block you and try to survive with bug bounties
 
-- Procedural 3D scenes: Built the hospital room, garage workstation, desert RV, and underground data center directly with Three.js geometries and canvas textures instead of heavy external `.glb` models, so everything loads fast with zero missing assets.
-- Arthurs notebook: Updates as you play with ink-style SVG sketches and personal notes based on your decisions.
-- 2008 flip phone: Used for incoming encrypted texts and quick replies during missions.
-- 3 mini sim tasks: Balancing generator heat vs. electromagnetic signal leaks in the Faraday RV, rerouting an FBI trace through proxy nodes before the timer runs out, and managing monthly mortgage/medication bills.
-- Timed decisions: 8-second countdowns during tense standoffs, auto-save via `localStorage`, and 9 endings depending on how you play.
-- Web Audio synth: All sound effects (heartbeats, paper flips, phone alerts, relay clicks) are generated procedurally in JS without external audio files.
+Gameplay
 
-Stack
+I didnt want it to feel like a plain text wall or an RPG full of percentage bars everywhere There are no suspicion or loyalty bars on screen The game tracks things like OPSEC leaks ego and trust in the background and changes the dialogue notebook and ending
 
-- HTML5, CSS3, Vanilla JavaScript
-- Three.js
-- HTML5 Canvas & custom SVG portraits
-- Web Audio API
+3D scenes built with Three.js shapes and canvas textures for the hospital room garage desert RV and underground server room so it loads fast
+Arthurs notebook updates as you play with sketches and notes based on your choices
+2008 flip phone for incoming texts and replies during missions
+3 mini sim tasks balancing generator heat and signal leaks in the RV rerouting an FBI trace through proxy nodes and managing monthly bills and medicine
+Timed choices auto save and 9 different endings
+Sound effects made with Web Audio API
+
+Tech
+
+HTML CSS Vanilla JS
+Three.js
+Canvas and SVG
+Web Audio API
