@@ -21,7 +21,6 @@ const story = {
       "Can biletini ortadan ikiye katlıyor. Sonra bir daha. “Öğretmenime de yer ayırdım,” diyor. İçeriden alkış gelince gözünü kapıya çeviriyor.",
       "“İstersen doğrusunu gösterelim,” diyorsun. Başını sallıyor. “Beni bir daha o perdeye çıkarma. Ama öğretmenim de öyle bilmesin.”"
     ],
-    // İlk alıştırma: Can’ın kendi sözünü seçebileceği bir yol ekle.
     choices: [["Can’ın izniyle öğretmenini fuayeye çağır", "bilet"]]
   },
   kabin: {
