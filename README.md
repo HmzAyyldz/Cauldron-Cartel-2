@@ -1,25 +1,29 @@
-# Cauldron Cartel
+Cauldron Cartel
 
-**Kayıp Yirmi Saniye** is a short interactive story told in Turkish. You play Duru at a school film festival. A missing shot makes the audience seem to laugh at her brother Can. Follow him into the lobby or visit the projection booth to learn what happened.
+Demo of a 3D interactive story and cybersecurity sim game made with Three.js and vanilla JS. All dialogue and UI inside the game are in Turkish.
 
-## Play
+Premise:
 
-Open `public/index.html` in a browser. In VS Code you can also open the project folder and press F5 to play in Edge. Choose an action beneath the dialogue. The lobby leads to one ending. The projection booth lets you choose between two more endings. Each ending has a replay button.
+You play as Arthur Vance, a high school computer science teacher who gets diagnosed with terminal cancer while drowning in debt. Sitting on an air-gapped ThinkPad in his garage is a zero-day kernel exploit he found called "Cauldron". 
 
-## Continue writing
+You can play through two completely different routes:
+- Black Hat route: Team up with an ex-student (Jesse), convert an old RV into a Faraday-shielded server rig in the desert, sell exploits on the darknet, and try to stay ahead of your brother-in-law who works at FBI Cyber Crimes.
+- White Hat route: Refuse to sell the exploit, turn it into a zero-knowledge security patch instead, deal with patent sabotage from your old company, and survive through bug bounties.
 
-VS Code’da Ctrl+Shift+F ile **SEN YAZ** ara. Görevler çalışacağın satırın yanında duruyor.
+Design & Gameplay
 
-1. `public/story.1.js` içinde **mektup** adlı yeni bir son yaz. Yakındaki **bilet** sahnesi biçimi gösteriyor.
-2. Aynı dosyada **fuaye** seçimlerine bu sona giden bir düğme ekle. Önceki seçeneği de oynayabilmelisin.
-3. `public/index.html` içinde festival adını belirle.
-4. `public/main.js` içinde tekrar oynama düğmesinin yazısını düzenle.
-5. `public/style.css` içinde düğmenin fare üzerine geldiğindeki rengini seç.
+I didn't want this to feel like a plain wall of text or an RPG cluttered with percentage bars. There are no visible "suspicion %" or "loyalty %" meters on screen—the game tracks things like OPSEC leaks, ego, and trust in the background and reflects them through dialogue, journal entries, and which ending you get.
 
-Her adımda kaydet ve oyun sayfasını yenile. Yeni sona hem fareyle hem klavyeyle git. Tekrar düğmesine basınca açılışa döndüğünü kontrol et. Bir seçim aynı ekranda kalıyorsa tarayıcı konsolunu aç. Eksik hedefin adı hata mesajında görünür.
+- Procedural 3D scenes: Built the hospital room, garage workstation, desert RV, and underground data center directly with Three.js geometries and canvas textures instead of heavy external `.glb` models, so everything loads fast with zero missing assets.
+- Arthurs notebook: Updates as you play with ink-style SVG sketches and personal notes based on your decisions.
+- 2008 flip phone: Used for incoming encrypted texts and quick replies during missions.
+- 3 mini sim tasks: Balancing generator heat vs. electromagnetic signal leaks in the Faraday RV, rerouting an FBI trace through proxy nodes before the timer runs out, and managing monthly mortgage/medication bills.
+- Timed decisions: 8-second countdowns during tense standoffs, auto-save via `localStorage`, and 9 endings depending on how you play.
+- Web Audio synth: All sound effects (heartbeats, paper flips, phone alerts, relay clicks) are generated procedurally in JS without external audio files.
 
-<!-- SEN YAZ 6 — Yeni son çalışınca yukarıdaki İngilizce tanıtıma yeni seçimi anlatan bir cümle ekle ve son sayısını güncelle. -->
+Stack
 
-## Project settings
-
-Vercel serves the public folder directly. The VS Code launch configuration opens the same entry point in Edge. The Hackatime project marker uses Cauldron-Cartel.
+- HTML5, CSS3, Vanilla JavaScript
+- Three.js
+- HTML5 Canvas & custom SVG portraits
+- Web Audio API
