@@ -1,5 +1,4 @@
 "use strict";
-// Her anahtar bir sahne. Seçeneğin ikinci değeri gidilecek sahnenin anahtarı.
 const story = {
   start: {
     place: "19.55 · Okulun sinema salonu",

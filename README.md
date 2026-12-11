@@ -23,4 +23,3 @@ Her adımda kaydet ve oyun sayfasını yenile. Yeni sona hem fareyle hem klavyey
 ## Project settings
 
 Vercel serves the public folder directly. The VS Code launch configuration opens the same entry point in Edge. The Hackatime project marker uses Cauldron-Cartel.
-
